@@ -1,0 +1,20 @@
+// Dynamic Interactive Grid Row
+var region  = apex.region("EMP");
+var actions = region.call("getActions");
+var view    = region.call("getCurrentView");
+var model   = view.model;
+var deptValues = $v("P4_DEPTNO");  // item name
+
+if (!deptValues) return;
+var deptArr = deptValues.split(":");
+var targetCount = deptArr.length;
+var currentCount = model.getTotalRecords();
+for (var i = currentCount; i < targetCount; i++) {
+    actions.invoke("selection-add-row");
+}
+model.forEach(function (rec, index) {
+    if (index < targetCount) {
+        model.setValue(rec, "DEPTNO", deptArr[index].trim()); // depno column name
+    }
+});
+
